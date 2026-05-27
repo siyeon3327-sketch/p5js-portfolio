@@ -1,0 +1,97 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+}
+
+body {
+  background-color: #f8f9fa;
+  color: #212529;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  color: #0f172a; /* 딥 네이비 블랙 */
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+header p {
+  color: #64748b;
+  font-size: 1rem;
+}
+
+#projects {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 교수님 요구사항: 2열 구조 */
+  width: 100%;
+  max-width: 900px;
+  gap: 24px; 
+  margin-bottom: 40px;
+}
+
+#projects .cell {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* 심미성을 위한 마우스 호버 효과 */
+#projects .cell:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+#projects .project-info {
+  padding: 14px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #334155;
+  background: #f1f5f9;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+#projects .iframe-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9; 
+  overflow: hidden;
+}
+
+#projects .cell iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%; 
+  height: 200%;
+  border: none;
+  transform-origin: top left;
+  transform: scale(0.5);
+}
+
+footer {
+  margin-top: auto;
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+  #projects {
+    grid-template-columns: 1fr;
+    max-width: 450px;
+  }
+}
